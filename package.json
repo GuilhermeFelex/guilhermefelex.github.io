@@ -5,7 +5,9 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build && node scripts/build-cv.mjs",
+    "build": "npm run build:site && node scripts/build-cv.mjs",
+    "build:site": "astro check && astro build",
+    "cv:update": "npm run build:site && node scripts/build-cv.mjs --public",
     "preview": "astro preview",
     "validate:responsive": "node scripts/validate-responsive.mjs",
     "validate:a11y": "node scripts/validate-a11y.mjs",
