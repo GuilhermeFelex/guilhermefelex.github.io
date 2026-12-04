@@ -1,5 +1,5 @@
 // Publicação na Cloudflare: Worker só com arquivos estáticos (a pasta dist/ gerada pelo Astro).
-// O deploy é feito pelo GitHub Actions (.github/workflows/deploy.yml) a cada push na main.
+// O deploy é feito pelo Workers Builds da Cloudflare (integração com o GitHub) a cada push na main.
 {
   "name": "felextech",
   "compatibility_date": "2026-12-01",

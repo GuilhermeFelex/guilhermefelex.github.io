@@ -81,41 +81,6 @@ jobs:
         with:
           path: ./dist
 
-      # A mesma build vai para a Cloudflare (felextech.com.br), no job deploy-cloudflare.
-      - name: Upload site for Cloudflare
-        if: github.event_name != 'pull_request'
-        uses: actions/upload-artifact@v4
-        with:
-          name: site-dist
-          path: dist/
-          retention-days: 1
-
-  deploy-cloudflare:
-    if: github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    needs: build
-    environment:
-      name: cloudflare
-      url: https://felextech.com.br
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Download site
-        uses: actions/download-artifact@v4
-        with:
-          name: site-dist
-          path: dist
-
-      # Configuração em wrangler.jsonc. Secrets: CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID.
-      - name: Deploy to Cloudflare
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          wranglerVersion: '4'
-          command: deploy
-
   deploy:
     if: github.event_name != 'pull_request'
     environment:
