@@ -109,7 +109,7 @@ const pt = {
         title: 'Gestão laboratorial rastreável',
         context: 'Mineração · 2026',
         problem: 'Lotes, amostras, medições e aprovações precisavam de rastreio e de controle sobre quem pode fazer o quê.',
-        description: 'Sistema de gestão laboratorial que rastreia lotes, amostras, medições e aprovações, construído sobre um template próprio reutilizado pelo time.',
+        description: 'Sistema web com MFA, perfis de acesso e auditoria no banco, construído sobre um template próprio com migrations versionadas, Docker e CI.',
         result: 'Cada etapa fica registrada com autor e histórico, e o template virou base para os próximos sistemas do time.',
         highlights: [
           'MFA, controle de acesso por perfil e auditoria no banco',
@@ -122,8 +122,8 @@ const pt = {
         title: 'Padrão de robôs e automação fiscal',
         context: 'Mineração · 2025–2026',
         problem: 'Lançamentos fiscais e fechamentos de pedido no SAP Business One dependiam de digitação a partir de planilhas.',
-        description: 'Padrão corporativo de robôs em Python e automações fiscais no SAP Business One, depois de liderar um programa de RPA na CSN.',
-        result: 'CT-e e fechamento de pedidos saem das planilhas direto para o SAP, com fila, retry e evidência de cada execução.',
+        description: 'Padrão corporativo de robôs em Python, com fila de itens, retry, logs e testes, aplicado às automações fiscais no SAP Business One.',
+        result: 'CT-e e fechamento de pedidos saem das planilhas direto para o SAP, com evidência de cada execução.',
         highlights: [
           'Fila de itens, retry, logs e evidências em caso de erro',
           'Lançamento de CT-e e fechamento de pedidos a partir de planilhas',
@@ -135,8 +135,8 @@ const pt = {
         title: 'Hub de integrações e API para parceiros',
         context: 'Mineração · 2026',
         problem: 'A área precisava centralizar as integrações e oferecer um canal seguro para parceiros externos.',
-        description: 'n8n como hub de integrações da área, com fluxos versionados e uma API B2B para parceiros externos.',
-        result: 'Fluxos com backup versionado e alertas no Teams, canal de denúncias via WhatsApp e API B2B com OAuth 2.0.',
+        description: 'n8n como hub da área, com backup versionado dos fluxos, e uma API B2B com OAuth 2.0 e webhooks assinados.',
+        result: 'Integrações centralizadas e monitoradas, com alertas no Teams, um canal de denúncias via WhatsApp e uma porta segura para parceiros externos.',
         highlights: [
           'Backup versionado de workflows com diff e alertas no Teams',
           'Canal de denúncias via WhatsApp como máquina de estados',
@@ -148,7 +148,7 @@ const pt = {
         title: 'Assistente contábil e tributário',
         context: 'FelexTech · 2026',
         problem: 'Em dúvidas contábeis e tributárias, uma resposta errada custa mais caro que nenhuma resposta.',
-        description: 'RAG supervisionado para conhecimento contábil e tributário, que prefere não responder a responder errado.',
+        description: 'RAG supervisionado com busca híbrida, léxica e vetorial (pgvector), exposto por uma API em FastAPI.',
         result: 'O assistente busca na base e se abstém em cálculos conclusivos, validado com 100 cenários de teste.',
         highlights: [
           'Busca híbrida, léxica e vetorial, com pgvector',
@@ -165,6 +165,23 @@ const pt = {
       'plataforma de dados com Airflow e dbt'
     ],
     evidence: 'Experimentos e projetos públicos no'
+  },
+  hire: {
+    title: 'Como contratar.',
+    intro: 'A primeira conversa é gratuita: entendo o processo e digo se vale automatizar antes de qualquer proposta.',
+    models: [
+      { title: 'Projeto fechado', text: 'Escopo, prazo e preço definidos na proposta. Uma primeira automação ou integração costuma levar de 2 a 4 semanas.' },
+      { title: 'Banco de horas', text: 'Um pacote mensal de horas para demandas contínuas, priorizadas junto com o seu time.' },
+      { title: 'Suporte mensal', text: 'Manutenção, monitoramento e evolução do que já está em produção.' }
+    ],
+    faqTitle: 'Perguntas frequentes',
+    faq: [
+      { question: 'Quanto tempo leva um primeiro projeto?', answer: 'Uma automação ou integração de escopo pequeno costuma levar de 2 a 4 semanas. O prazo exato fica na proposta, junto com o critério de pronto.' },
+      { question: 'Você assina acordo de confidencialidade (NDA)?', answer: 'Sim. Assino o NDA antes de ter acesso a dados, sistemas ou processos da empresa.' },
+      { question: 'Atende empresas fora de São Paulo?', answer: 'Sim. O atendimento é remoto para todo o Brasil: reuniões, entregas e acompanhamento a distância.' },
+      { question: 'De quem é o código no final?', answer: 'Da sua empresa. Ao final, você fica com o código, os acessos e a documentação para o seu time manter e evoluir.' },
+      { question: 'E se algo der errado depois da entrega?', answer: 'Há um período de garantia, combinado na proposta, com correções sem custo. Depois dele, o suporte mensal é opcional.' }
+    ]
   },
   career: {
     label: 'Trajetória',
@@ -242,8 +259,10 @@ const pt = {
   },
   footer: {
     slogan: 'Construir. Integrar. Automatizar.',
-    backToTop: 'Voltar ao topo'
-  }
+    backToTop: 'Voltar ao topo',
+    contactLabel: 'Contato'
+  },
+  fab: 'Chamar no WhatsApp'
 };
 
 export type Content = typeof pt;
@@ -350,7 +369,7 @@ const en: Content = {
         title: 'Traceable laboratory management',
         context: 'Mining · 2026',
         problem: 'Batches, samples, measurements and approvals needed traceability and control over who can do what.',
-        description: 'A laboratory management system that tracks batches, samples, measurements and approvals, built on an in-house template the team reuses.',
+        description: 'A web system with MFA, access profiles and database auditing, built on an in-house template with versioned migrations, Docker and CI.',
         result: 'Every step is recorded with its author and history, and the template became the base for the team’s next systems.',
         highlights: [
           'MFA, role-based access control and database auditing',
@@ -363,8 +382,8 @@ const en: Content = {
         title: 'Bot standard and tax automation',
         context: 'Mining · 2025–2026',
         problem: 'Tax entries and order closing in SAP Business One depended on typing data from spreadsheets.',
-        description: 'A corporate standard for Python bots and tax automations in SAP Business One, after leading an RPA program at CSN.',
-        result: 'Freight invoices and order closing go from spreadsheets straight into SAP, with a queue, retries and evidence for every run.',
+        description: 'A corporate standard for Python bots, with a work-item queue, retries, logs and tests, applied to tax automations in SAP Business One.',
+        result: 'Freight invoices and order closing go from spreadsheets straight into SAP, with evidence for every run.',
         highlights: [
           'Work-item queue, retries, logs and evidence on failure',
           'Freight invoice entry and order closing from spreadsheets',
@@ -376,8 +395,8 @@ const en: Content = {
         title: 'Integration hub and partner API',
         context: 'Mining · 2026',
         problem: 'The team needed to centralize its integrations and offer a secure channel for external partners.',
-        description: 'n8n as the team’s integration hub, with versioned workflows and a B2B API for external partners.',
-        result: 'Workflows with versioned backups and Teams alerts, a WhatsApp whistleblowing channel and a B2B API with OAuth 2.0.',
+        description: 'n8n as the team’s hub, with versioned workflow backups, and a B2B API with OAuth 2.0 and signed webhooks.',
+        result: 'Centralized, monitored integrations with Teams alerts, a WhatsApp whistleblowing channel and a secure gateway for external partners.',
         highlights: [
           'Versioned workflow backups with diffs and Teams alerts',
           'WhatsApp whistleblowing channel built as a state machine',
@@ -389,7 +408,7 @@ const en: Content = {
         title: 'Accounting and tax assistant',
         context: 'FelexTech · 2026',
         problem: 'In accounting and tax questions, a wrong answer costs more than no answer.',
-        description: 'Supervised RAG for accounting and tax knowledge that would rather not answer than answer wrong.',
+        description: 'Supervised RAG with hybrid lexical and vector search (pgvector), served through a FastAPI service.',
         result: 'The assistant searches the knowledge base and abstains on conclusive calculations, validated against 100 test scenarios.',
         highlights: [
           'Hybrid lexical and vector search with pgvector',
@@ -406,6 +425,23 @@ const en: Content = {
       'a data platform with Airflow and dbt'
     ],
     evidence: 'Public experiments and projects on'
+  },
+  hire: {
+    title: 'How to hire.',
+    intro: 'The first conversation is free: I learn the process and tell you whether it is worth automating before any proposal.',
+    models: [
+      { title: 'Fixed-scope project', text: 'Scope, timeline and price defined in the proposal. A first automation or integration usually takes 2 to 4 weeks.' },
+      { title: 'Hour bank', text: 'A monthly package of hours for ongoing work, prioritized together with your team.' },
+      { title: 'Monthly support', text: 'Maintenance, monitoring and evolution of what is already in production.' }
+    ],
+    faqTitle: 'Frequently asked questions',
+    faq: [
+      { question: 'How long does a first project take?', answer: 'A small-scope automation or integration usually takes 2 to 4 weeks. The exact timeline goes in the proposal, along with the definition of done.' },
+      { question: 'Do you sign a non-disclosure agreement (NDA)?', answer: 'Yes. I sign the NDA before accessing any company data, systems or processes.' },
+      { question: 'Do you work with companies outside São Paulo?', answer: 'Yes. I work remotely with companies across Brazil: meetings, deliveries and follow-up are all done remotely.' },
+      { question: 'Who owns the code at the end?', answer: 'Your company does. At the end you keep the code, the access credentials and the documentation so your team can maintain and evolve it.' },
+      { question: 'What if something goes wrong after delivery?', answer: 'There is a warranty period, agreed in the proposal, with fixes at no cost. After that, monthly support is optional.' }
+    ]
   },
   career: {
     label: 'Career',
@@ -483,8 +519,10 @@ const en: Content = {
   },
   footer: {
     slogan: 'Build. Integrate. Automate.',
-    backToTop: 'Back to top'
-  }
+    backToTop: 'Back to top',
+    contactLabel: 'Contact'
+  },
+  fab: 'Message on WhatsApp'
 };
 
 export const content: Record<Lang, Content> = { pt, en };

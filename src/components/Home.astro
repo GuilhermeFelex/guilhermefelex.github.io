@@ -72,7 +72,6 @@ const year = new Date().getFullYear();
               <div>
                 <h3>{item.title}</h3>
                 <p class="service-outcome">{item.outcome}</p>
-                <p>{item.description}</p>
               </div>
               <ul class="service-deliverables" aria-label={`${t.services.deliverablesLabel} ${item.title}`}>
                 {item.deliverables.map((deliverable) => <li>{deliverable}</li>)}
@@ -131,6 +130,33 @@ const year = new Date().getFullYear();
           {t.projects.evidence}
           <a href={site.social.github} target="_blank" rel="noreferrer" data-goatcounter-click="github-projetos">GitHub</a>.
         </p>
+      </section>
+
+      <!-- Como contratar: responde preço, prazo e confidencialidade logo antes do contato. -->
+      <section class="hire section" id={ids.hire} aria-labelledby="hire-title">
+        <div class="projects-intro reveal">
+          <h2 id="hire-title">{t.hire.title}</h2>
+          <p>{t.hire.intro}</p>
+        </div>
+        <ul class="hire-models reveal">
+          {t.hire.models.map((model) => (
+            <li>
+              <h3>{model.title}</h3>
+              <p>{model.text}</p>
+            </li>
+          ))}
+        </ul>
+        <div class="faq reveal">
+          <h3 class="faq-title">{t.hire.faqTitle}</h3>
+          <div class="faq-list">
+            {t.hire.faq.map((item) => (
+              <details class="faq-item">
+                <summary>{item.question}</summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
       </section>
 
       <section class="contact section" id={ids.contact} aria-labelledby="contact-title">
@@ -253,14 +279,44 @@ const year = new Date().getFullYear();
         <strong>{site.brand}</strong>
         <span>© {year} {site.brand} · {t.footer.slogan}</span>
       </div>
+      <!-- Contato também no rodapé: quem chega ao fim da página não precisa voltar à seção. -->
+      <div class="footer-contact" aria-label={t.footer.contactLabel} role="group">
+        <a href={whatsappUrl(t.contact.whatsappMessage)} target="_blank" rel="noreferrer" data-goatcounter-click="rodape-whatsapp">
+          <Icon name="simple-icons:whatsapp" aria-hidden="true" />
+          {site.whatsapp.display}
+        </a>
+        <a
+          href={`#${ids.contact}`}
+          data-mail-user={site.email.user}
+          data-mail-domain={site.email.domain}
+          data-mail-subject={t.contact.subject}
+          data-goatcounter-click="rodape-email"
+        >
+          <Icon name="lucide:mail" aria-hidden="true" />
+          <span data-mail-user={site.email.user} data-mail-domain={site.email.domain} data-mail-text>{t.contact.emailFallback}</span>
+        </a>
+      </div>
       <div class="footer-links">
         {socialLinks.map((link) => (
           <a href={link.href} target="_blank" rel="noreferrer">{link.label}</a>
         ))}
+        <a href="#top">{t.footer.backToTop} <span aria-hidden="true">↑</span></a>
       </div>
-      <a href="#top">{t.footer.backToTop} <span aria-hidden="true">↑</span></a>
     </footer>
   </div>
+
+  <!-- Atalho de WhatsApp no celular: aparece depois do hero e some enquanto a seção de contato está na tela. -->
+  <a
+    class="whatsapp-fab"
+    href={whatsappUrl(t.contact.whatsappMessage)}
+    target="_blank"
+    rel="noreferrer"
+    aria-label={t.fab}
+    data-goatcounter-click="flutuante-whatsapp"
+    data-fab
+  >
+    <Icon name="simple-icons:whatsapp" aria-hidden="true" />
+  </a>
 
   <script>
     import { hydrateEmail } from '../scripts/email';
@@ -287,6 +343,20 @@ const year = new Date().getFullYear();
     }
 
     hydrateEmail();
+
+    // Botão flutuante: visível só depois do hero e fora da seção de contato (que já mostra o WhatsApp).
+    const fab = document.querySelector<HTMLElement>('[data-fab]');
+    const hero = document.querySelector<HTMLElement>('.hero');
+    const contact = document.querySelector<HTMLElement>('.contact');
+    if (fab && hero && contact) {
+      const visible = new Map<Element, boolean>([[hero, true], [contact, false]]);
+      const fabObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => visible.set(entry.target, entry.isIntersecting));
+        fab.classList.toggle('is-visible', !visible.get(hero) && !visible.get(contact));
+      });
+      fabObserver.observe(hero);
+      fabObserver.observe(contact);
+    }
 
     // Copia o email e confirma visualmente e para leitores de tela; os textos vêm do idioma da página.
     const copyButton = document.querySelector<HTMLButtonElement>('[data-copy]');

@@ -17,8 +17,8 @@ export const otherLang = (lang: Lang): Lang => (lang === 'pt' ? 'en' : 'pt');
 
 /** Âncoras das seções no idioma da página (ex.: /#servicos e /en/#services). */
 export const anchors = {
-  pt: { services: 'servicos', projects: 'projetos', contact: 'contato', about: 'sobre', career: 'trajetoria' },
-  en: { services: 'services', projects: 'projects', contact: 'contact', about: 'about', career: 'career' }
+  pt: { services: 'servicos', projects: 'projetos', hire: 'como-contratar', contact: 'contato', about: 'sobre', career: 'trajetoria' },
+  en: { services: 'services', projects: 'projects', hire: 'how-to-hire', contact: 'contact', about: 'about', career: 'career' }
 } as const satisfies Record<Lang, Record<string, string>>;
 
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;

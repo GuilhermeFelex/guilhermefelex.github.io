@@ -23,9 +23,10 @@
   .career-description { grid-column: 2; }
   .process-list { grid-template-columns: repeat(2, 1fr); }
   .not-found-header, .not-found { padding-inline: 0; }
-  .site-footer { grid-template-columns: 1fr auto; gap: 8px 20px; min-height: 128px; padding-block: 20px; padding-inline: 0; }
-  .footer-brand { grid-column: 1 / -1; }
-  .footer-links { justify-content: flex-start; }
+  .hire-models { grid-template-columns: 1fr; gap: 28px; }
+  .faq { grid-template-columns: 1fr; }
+  .site-footer { grid-template-columns: 1fr; gap: 8px; min-height: 128px; padding-block: 24px; padding-inline: 0; }
+  .footer-contact, .footer-links { justify-content: flex-start; }
 }
 
 /* Desktops baixos: mantém a ação principal no primeiro viewport sem alterar o ritmo em telas altas. */
@@ -49,6 +50,9 @@
   .menu-open .site-nav { visibility: visible; opacity: 1; transform: none; }
   .site-nav a { padding: 22px 0; border-bottom: 1px solid var(--line); font-size: clamp(1.6rem, 8vw, 2.6rem); letter-spacing: -.03em; }
   .site-nav .nav-cta { color: var(--accent); }
+  .whatsapp-fab { display: grid; }
+  /* Espaço para o botão flutuante não cobrir o fim do rodapé. */
+  .site-footer { padding-bottom: 88px; }
 }
 
 /* Celulares: prioriza leitura; o diagrama ganha textos maiores para continuar legível reduzido. */
@@ -80,9 +84,6 @@
   .process-list li::before { top: 24px; left: -4px; }
   .contact-title { font-size: clamp(2.3rem, 11vw, 3.6rem); }
   .contact-secondary-row { grid-template-columns: 1fr; }
-  .site-footer { grid-template-columns: 1fr; gap: 4px; min-height: 150px; padding-block: 24px; }
-  .footer-links { grid-row: 2; grid-column: auto; justify-content: flex-start; }
-  .site-footer > a { grid-row: 3; justify-self: start; }
   .footer-brand { flex-wrap: wrap; gap: 8px 14px; }
 }
 

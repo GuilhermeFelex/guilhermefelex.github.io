@@ -59,6 +59,8 @@ try {
     const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     const service = ld['@graph'].find((node) => node['@type'] === 'ProfessionalService');
     const offers = service?.hasOfferCatalog?.itemListElement ?? [];
+    const faqLd = ld['@graph'].find((node) => node['@type'] === 'FAQPage');
+    check(`V3-faq-estruturado ${lang}`, faqLd?.mainEntity?.length === 5 && faqLd.mainEntity.every((q) => q.name && q.acceptedAnswer?.text), `${faqLd?.mainEntity?.length ?? 0} perguntas`);
     check(`V3-dados-estruturados ${lang}`,
       service && offers.length === 4 && offers.every((offer) => offer.itemOffered?.['@type'] === 'Service' && offer.itemOffered.name) && !JSON.stringify(ld).includes(email),
       `${offers.length} serviços no catálogo`);
@@ -121,11 +123,16 @@ try {
         projectsSize: parseFloat(style('.projects-intro h2', 'fontSize')),
         servicesBg: style('.services', 'backgroundImage'),
         ctaBg: style('.contact-link', 'backgroundColor'),
-        bodyText: ['.project-story dd', '.expertise-item p:not(.service-outcome)', '.process-list p', '.career-description', '.service-deliverables li']
+        bodyText: ['.project-story dd', '.process-list p', '.hire-models p', '.career-description', '.service-deliverables li']
           .map((selector) => ({ selector, size: parseFloat(style(selector, 'fontSize')), color: style(selector, 'color') })),
         kickers: all('.section-title, .hero-kicker, .contact-eyebrow, .item-number').length,
         sectionIds,
         outcomes: all('.service-outcome').length,
+        serviceParagraphs: all('.expertise-item p').length,
+        faqItems: all('.faq-item summary').length,
+        footerWhatsapp: Boolean(document.querySelector('.footer-contact a[href^="https://wa.me/"]')),
+        footerMail: document.querySelector('.footer-contact a[href^="mailto:"]')?.textContent?.trim(),
+        fab: Boolean(document.querySelector('.whatsapp-fab[href^="https://wa.me/"]')),
         stories: all('.project-story').filter((story) => story.querySelectorAll('dd').length === 3).length,
         heroCta: document.querySelector('.hero .text-link')?.getAttribute('href'),
         navCta: document.querySelector('.site-nav .nav-cta')?.getAttribute('href'),
@@ -153,10 +160,16 @@ try {
     check(`detalhe-como-trabalho ${lang}`, data.processMarkers === 4);
 
     // Conversão: contato logo depois dos casos, com chamada no hero e no menu.
-    const ids = lang === 'pt' ? ['servicos', 'projetos', 'contato', 'sobre', 'trajetoria'] : ['services', 'projects', 'contact', 'about', 'career'];
+    const ids = lang === 'pt'
+      ? ['servicos', 'projetos', 'como-contratar', 'contato', 'sobre', 'trajetoria']
+      : ['services', 'projects', 'how-to-hire', 'contact', 'about', 'career'];
     check(`C1-ordem-e-ancoras ${lang}`, data.sectionIds.join() === ids.join(), data.sectionIds.join(', '));
-    check(`C2-cta-contato ${lang}`, data.heroCta === `#${ids[2]}` && data.navCta === `#${ids[2]}`, `${data.heroCta} | ${data.navCta}`);
-    check(`C3-whatsapp ${lang}`, data.whatsapp.length === 1 && data.whatsapp[0].startsWith(`${whatsapp}?text=`), data.whatsapp.join(' | '));
+    check(`C2-cta-contato ${lang}`, data.heroCta === `#${ids[3]}` && data.navCta === `#${ids[3]}`, `${data.heroCta} | ${data.navCta}`);
+    // Contato, rodapé e botão flutuante: os três links levam ao mesmo número.
+    check(`C3-whatsapp ${lang}`, data.whatsapp.length === 3 && data.whatsapp.every((href) => href.startsWith(`${whatsapp}?text=`)) && data.footerWhatsapp && data.fab, data.whatsapp.length + ' links');
+    check(`C7-servicos-enxutos ${lang}`, data.serviceParagraphs === 4, `${data.serviceParagraphs} parágrafo(s) nos cards`);
+    check(`C8-como-contratar ${lang}`, data.faqItems === 5, `${data.faqItems} perguntas`);
+    check(`C9-email-no-rodape ${lang}`, data.footerMail === email, data.footerMail ?? '');
     const responseText = lang === 'pt' ? 'Respondo em até 1 dia útil.' : 'I reply within 1 business day.';
     check(`C4-prazo-de-resposta ${lang}`, data.response === responseText, data.response ?? '');
     check(`C5-resultados ${lang}`, data.outcomes === 4 && data.stories === 4, `${data.outcomes} resultados, ${data.stories} casos completos`);
@@ -164,7 +177,7 @@ try {
 
     const subject = lang === 'pt' ? 'Projeto%20FelexTech' : 'FelexTech%20project';
     check(`W2-email-montado ${lang}`,
-      data.emailText === email && data.mailtos.length === 1 && data.mailtos[0] === `mailto:${email}?subject=${subject}`,
+      data.emailText === email && data.mailtos.length === 2 && data.mailtos.every((href) => href === `mailto:${email}?subject=${subject}`),
       data.mailtos.join(' | '));
     const cvExpected = lang === 'pt' ? '/curriculo-guilherme-felex.pdf' : '/en/resume-guilherme-felex.pdf';
     check(`V4-link-curriculo ${lang}`, data.cvLinks.length === 2 && data.cvLinks.every((href) => href === cvExpected) && (await fetch(new URL(cvExpected, baseUrl))).ok);
