@@ -37,4 +37,4 @@
 .footer-contact a:hover, .footer-contact a:focus-visible { color: var(--accent); }
 .footer-contact svg { width: 16px; height: 16px; color: var(--accent); }
 .footer-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 24px; }
-.footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.footer-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }

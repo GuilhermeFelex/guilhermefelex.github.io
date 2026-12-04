@@ -25,6 +25,9 @@ const strip = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <meta name="description" content={t.cv.description} />
+    <link rel="icon" href="/favicons/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicons/favicon_32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/favicons/apple-touch-icon.png" sizes="180x180" />
     <title>{t.cv.title}</title>
   </head>
   <body>
@@ -169,6 +172,7 @@ const strip = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/
   /* Celular: os links de contato do currículo viram alvos de toque de 44px. */
   @media screen and (max-width: 720px) {
     .cv-contact { gap: 0 16px; }
+    .cv-contact li { display: flex; align-items: center; min-height: 44px; margin: 0; }
     .cv-contact a { display: inline-flex; align-items: center; min-height: 44px; color: #0b6a9f; }
   }
   @media screen and (max-width: 640px) {

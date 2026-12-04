@@ -350,10 +350,15 @@ const year = new Date().getFullYear();
     const contact = document.querySelector<HTMLElement>('.contact');
     if (fab && hero && contact) {
       const visible = new Map<Element, boolean>([[hero, true], [contact, false]]);
-      const fabObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => visible.set(entry.target, entry.isIntersecting));
-        fab.classList.toggle('is-visible', !visible.get(hero) && !visible.get(contact));
-      });
+      // A margem de cima desconta o cabeçalho fixo: o pedaço de seção escondido atrás dele não conta como visível.
+      const headerHeight = document.querySelector<HTMLElement>('[data-header]')?.offsetHeight ?? 80;
+      const fabObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => visible.set(entry.target, entry.isIntersecting));
+          fab.classList.toggle('is-visible', !visible.get(hero) && !visible.get(contact));
+        },
+        { rootMargin: `-${headerHeight + 4}px 0px 0px 0px` }
+      );
       fabObserver.observe(hero);
       fabObserver.observe(contact);
     }
