@@ -2,6 +2,7 @@
 node_modules/
 dist/
 .astro/
+.wrangler/
 
 # Variáveis de ambiente locais; o .env.example, se existir, continua versionado.
 .env

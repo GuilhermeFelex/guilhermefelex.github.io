@@ -6,7 +6,8 @@ const repository = process.env.GITHUB_REPOSITORY?.split('/')[1] ?? '';
 const isUserPage = repository.endsWith('.github.io');
 
 export default defineConfig({
-  site: process.env.SITE_URL ?? 'https://guilhermefelex.github.io',
+  // Domínio principal (Cloudflare). A cópia no GitHub Pages aponta para ele via canonical.
+  site: process.env.SITE_URL ?? 'https://felextech.com.br',
   base: repository && !isUserPage ? `/${repository}` : '/',
   output: 'static',
   // Português na raiz e inglês em /en/.

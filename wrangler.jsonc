@@ -1,0 +1,15 @@
+// Publicação na Cloudflare: Worker só com arquivos estáticos (a pasta dist/ gerada pelo Astro).
+// O deploy é feito pelo GitHub Actions (.github/workflows/deploy.yml) a cada push na main.
+{
+  "name": "felextech",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "felextech.com.br", "custom_domain": true },
+    { "pattern": "www.felextech.com.br", "custom_domain": true }
+  ]
+}
