@@ -1,13 +1,13 @@
 # Portfólio Felex
 
-Portfólio pessoal de **Felex**, com foco em integração de sistemas, automação, RPA, agentes de IA e produtos digitais. É um site estático, rápido e responsivo, construído com Astro e preparado para publicação no GitHub Pages.
+Portfólio pessoal de **Felex**, com foco em integração de sistemas, automação, RPA, agentes de IA e produtos digitais. É um site estático, rápido e responsivo, construído com Astro e publicado na Cloudflare.
 
 ## Tecnologias
 
 - [Astro](https://astro.build/)
 - TypeScript
 - CSS modular nativo
-- GitHub Actions + GitHub Pages
+- GitHub Actions (verificações de qualidade) + Cloudflare Workers (hospedagem)
 
 ## Rodar localmente
 
@@ -93,14 +93,10 @@ Os links de GitHub e LinkedIn ficam ocultos no rodapé enquanto estiverem vazios
 
 Para ajustar o visual, comece por `src/styles/tokens.css`. Ele concentra as cores, fontes, largura máxima e demais valores reutilizados em toda a página.
 
-## Publicação no GitHub Pages
+## Publicação na Cloudflare
 
-O workflow em `.github/workflows/deploy.yml` faz o deploy automaticamente a cada push para a branch `main`.
+O site fica em **https://felextech.com.br**, servido pelo Worker `felextech` da Cloudflare (configuração em `wrangler.jsonc`).
 
-No GitHub, configure uma única vez:
-
-1. Abra **Settings → Pages** no repositório.
-2. Em **Build and deployment**, selecione **GitHub Actions** como fonte.
-3. Faça push para `main` ou execute manualmente o workflow **Deploy to GitHub Pages** na aba **Actions**.
-
-O `astro.config.mjs` identifica automaticamente se o repositório é uma página de usuário (`usuario.github.io`) ou de projeto (`usuario.github.io/repositorio`) e ajusta a rota base.
+- A cada push na `main`, o Workers Builds da Cloudflare (integração com o GitHub) roda `npm run build:site` e depois `npx wrangler deploy`.
+- O ambiente de build da Cloudflare não tem Chrome, então os PDFs do currículo ficam versionados em `public/`. Depois de mudar o currículo, rode `npm run cv:update` e faça commit dos PDFs.
+- O workflow `.github/workflows/deploy.yml` (**Quality checks**) só roda as verificações de acessibilidade, conteúdo, layout e Lighthouse. Ele não publica nada.
