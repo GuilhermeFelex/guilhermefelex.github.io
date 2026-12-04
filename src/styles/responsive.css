@@ -36,6 +36,14 @@
   .hero-visual { max-width: 500px; }
 }
 
+/* Celular ou tablet deitado (tela baixa): o título não ocupa a tela inteira. */
+@media (max-height: 500px) and (max-width: 1024px) {
+  .hero { padding-block: 20px 32px; }
+  .hero-copy { gap: 20px; padding-block: 8px; }
+  .hero-title { max-width: none; font-size: clamp(2rem, 5vw, 2.8rem); }
+  .hero-bottom { gap: 16px; }
+}
+
 /* Menu móvel: somente quando a navegação horizontal deixaria de caber confortavelmente. */
 @media (max-width: 720px) {
   :root { --header-h: 76px; }
@@ -51,6 +59,8 @@
   .site-nav a { padding: 22px 0; border-bottom: 1px solid var(--line); font-size: clamp(1.6rem, 8vw, 2.6rem); letter-spacing: -.03em; }
   .site-nav .nav-cta { color: var(--accent); }
   .whatsapp-fab { display: grid; }
+  /* Em duas colunas, o texto de problema/solução/resultado ficava estreito demais entre 561 e 720px. */
+  .project-list { grid-template-columns: 1fr; }
   /* Espaço para o botão flutuante não cobrir o fim do rodapé. */
   .site-footer { padding-bottom: 88px; }
 }

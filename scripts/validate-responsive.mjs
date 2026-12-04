@@ -48,7 +48,8 @@ function startServer() {
 
 function expectedLayout(width) {
   if (width <= 560) return { menuVisible: true, projectColumns: 1 };
-  if (width <= 720) return { menuVisible: true, projectColumns: 2 };
+  // Até 720px os casos ficam em uma coluna: em duas, a coluna de texto ficava estreita demais.
+  if (width <= 720) return { menuVisible: true, projectColumns: 1 };
   if (width <= 900) return { menuVisible: false, projectColumns: 2 };
   return { menuVisible: false, projectColumns: 2 };
 }
