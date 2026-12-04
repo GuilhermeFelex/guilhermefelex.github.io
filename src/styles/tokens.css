@@ -3,14 +3,25 @@
   --bg: #071015;
   --surface: #0b161c;
   --surface-raised: #101d24;
+  /* Fundo translúcido de chips e etiquetas sobre as superfícies. */
+  --surface-chip: rgba(16, 29, 36, .72);
   --ink: #e9f0f4;
   --text: #e9f0f4;
+  /* Texto claro de links e botões secundários, um passo abaixo de --text. */
+  --text-strong: #dce8ee;
   --muted: #aabac5;
   /* Texto de leitura (descrições): mais claro que --muted, que fica para rótulos. */
   --text-soft: #c9d6dd;
+  /* Navegação, etiquetas e texto de apoio no hero. */
+  --text-dim: #c0cdd5;
   --line: rgba(168, 197, 211, .17);
+  --line-strong: rgba(214, 232, 241, .55);
   --accent: #6ecbff;
+  --accent-hover: #a6e1ff;
   --accent-deep: #11384d;
+  /* Texto sobre fundo --accent. */
+  --on-accent: #071015;
+  --success: #3ecf8e;
   --mint: #14342f;
   --coral: #ff9278;
   --page: min(1360px, calc(100vw - 64px));

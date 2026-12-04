@@ -7,7 +7,10 @@ export const site = {
   // Marca comercial: o site vende os serviços da FelexTech; o nome pessoal aparece como fundador.
   brand: 'FelexTech',
   // Separado em partes: o endereço completo só é montado no navegador (src/scripts/email.ts).
-  email: { user: 'guilherme.felex', domain: 'hotmail.com' },
+  // contato@ é encaminhado pelo Email Routing da Cloudflare para a caixa pessoal.
+  email: { user: 'contato', domain: 'felextech.com.br' },
+  // Canal principal de contato. `number` vai no link wa.me (só dígitos, com DDI); `display` é o texto visível.
+  whatsapp: { number: '5511977039355', display: '(11) 97703-9355', schema: '+55-11-97703-9355' },
   social: {
     github: 'https://github.com/GuilhermeFelex',
     linkedin: 'https://www.linkedin.com/in/guilhermefelex/',
@@ -19,6 +22,10 @@ export const site = {
    */
   goatcounter: ''
 };
+
+/** Link do WhatsApp com a mensagem inicial já escrita no idioma da página. */
+export const whatsappUrl = (message: string) =>
+  `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(message)}`;
 
 // Ícones monocromáticos na grade; a cor da marca aparece somente no hover.
 export const stack = [

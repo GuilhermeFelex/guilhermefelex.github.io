@@ -66,6 +66,7 @@ const profileSchema = JSON.stringify({
       founder: { '@id': personId },
       address: { '@type': 'PostalAddress', addressLocality: 'São Paulo', addressRegion: 'SP', addressCountry: 'BR' },
       areaServed: { '@type': 'Country', name: 'Brasil' },
+      telephone: site.whatsapp.schema,
       sameAs: [site.social.instagram].filter(Boolean),
       hasOfferCatalog: {
         '@type': 'OfferCatalog',

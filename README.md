@@ -39,7 +39,7 @@ brand/                # Kit de marca completo e arquivos legados (fora do deploy
 public/               # Somente o que o site publica: favicons, imagem OG e robots.txt
 src/
 ├── assets/brand/     # Imagens otimizadas na build (astro:assets)
-├── components/       # Home (página completa), Resume (currículo), Header, HeroDiagram, SectionTitle e Analytics
+├── components/       # Home (página completa), Resume (currículo), Header, HeroDiagram e Analytics
 ├── icons/            # Ícones SVG locais usados pelo astro-icon (ex.: power-platform)
 ├── data/site.ts      # Dados sem idioma: email, redes, stack (ícone + cor) e analytics
 ├── i18n/             # Textos em português e inglês (content.ts) e utilidades de idioma (ui.ts)
@@ -81,11 +81,13 @@ O teste inicia o Astro, abre o site no Chrome com Playwright e verifica as largu
 
 Os textos ficam em [`src/i18n/content.ts`](src/i18n/content.ts), com um bloco para português e outro para inglês. O TypeScript exige que os dois tenham as mesmas chaves, então a build falha se uma tradução ficar faltando. Lá ficam hero, sobre, especialidades, projetos, contato e metadados de SEO.
 
-Em [`src/data/site.ts`](src/data/site.ts) ficam os dados que não mudam com o idioma: nome, email, redes sociais, stack e o código do analytics.
+Em [`src/data/site.ts`](src/data/site.ts) ficam os dados que não mudam com o idioma: nome, email (contato@felextech.com.br, encaminhado pelo Email Routing da Cloudflare), WhatsApp, redes sociais, stack e o código do analytics.
+
+O cache dos arquivos com hash (`/_assets/*`) é definido em [`public/_headers`](public/_headers).
 
 ## Analytics
 
-O site usa [GoatCounter](https://www.goatcounter.com/), que conta visitas sem cookies e sem banner de consentimento. Para ativar, crie uma conta, escolha um código (ex.: `felextech`) e preencha `goatcounter` em `src/data/site.ts`. O script só entra na build de produção. Cliques em "Iniciar conversa", LinkedIn, "Copiar email", GitHub e na troca de idioma são registrados como eventos.
+O site usa [GoatCounter](https://www.goatcounter.com/), que conta visitas sem cookies e sem banner de consentimento. Para ativar, crie uma conta, escolha um código (ex.: `felextech`) e preencha `goatcounter` em `src/data/site.ts`. O script só entra na build de produção. Cliques nas chamadas de contato (hero, menu, WhatsApp, email, "Copiar", LinkedIn, currículo), no GitHub e na troca de idioma são registrados como eventos.
 
 Os ícones usam [astro-icon](https://www.astroicon.dev/) com os sets do Iconify: `simple-icons:*` para marcas e `lucide:*` para ícones de interface. Para um ícone que não existe nesses sets, salve o SVG em `src/icons/` (com `fill="currentColor"`) e use o nome do arquivo. As fontes (Manrope e DM Mono) vêm do Fontsource e são servidas pelo próprio site. O sitemap é gerado na build pelo `@astrojs/sitemap`.
 

@@ -17,7 +17,8 @@ const root = process.cwd();
 const dist = path.join(root, 'dist');
 const baseUrl = process.env.SITE_BASE_URL ?? 'http://127.0.0.1:4332';
 const startsServer = !process.env.SITE_BASE_URL;
-const email = 'guilherme.felex@hotmail.com';
+const email = 'contato@felextech.com.br';
+const whatsapp = 'https://wa.me/5511977039355';
 const accent = 'rgb(110, 203, 255)';
 // Mesmo valor do token --text-soft (#c9d6dd) em src/styles/tokens.css.
 const textSoft = 'rgb(201, 214, 221)';
@@ -50,7 +51,7 @@ try {
   // ---------- Verificações estáticas sobre dist/ ----------
   const htmlFiles = ['index.html', 'en/index.html', 'cv/index.html', 'en/cv/index.html', '404.html'];
   for (const file of htmlFiles) {
-    check(`W2-email-oculto ${file}`, exists(file) && !read(file).includes(email) && !/@hotmail\.com/.test(read(file)), 'endereço completo não pode estar no HTML');
+    check(`W2-email-oculto ${file}`, exists(file) && !read(file).includes(email) && !/hotmail/.test(read(file)), 'endereço completo não pode estar no HTML');
   }
 
   for (const [file, lang] of [['index.html', 'pt'], ['en/index.html', 'en']]) {
@@ -59,7 +60,7 @@ try {
     const service = ld['@graph'].find((node) => node['@type'] === 'ProfessionalService');
     const offers = service?.hasOfferCatalog?.itemListElement ?? [];
     check(`V3-dados-estruturados ${lang}`,
-      service && offers.length === 4 && offers.every((offer) => offer.itemOffered?.['@type'] === 'Service' && offer.itemOffered.name) && !JSON.stringify(ld).includes('@hotmail'),
+      service && offers.length === 4 && offers.every((offer) => offer.itemOffered?.['@type'] === 'Service' && offer.itemOffered.name) && !JSON.stringify(ld).includes(email),
       `${offers.length} serviços no catálogo`);
     const og = html.match(/property="og:image" content="([^"]+)"/)?.[1] ?? '';
     const expected = lang === 'en' ? 'og-felex-en.jpg' : 'og-felex.jpg';
@@ -107,26 +108,32 @@ try {
         return element ? getComputedStyle(element)[prop] : null;
       };
       const all = (selector) => [...document.querySelectorAll(selector)];
-      const titleSpan = document.querySelector('.section-title span');
-      const titleLabel = document.querySelector('.section-title p, .section-title h2');
+      const sectionIds = all('main > section[id]').map((section) => section.id);
       return {
         brand: document.querySelector('.brand-name')?.textContent?.trim(),
         footer: document.querySelector('.footer-brand strong')?.textContent?.trim(),
         h1: document.querySelector('h1')?.textContent?.replace(/\s+/g, ' ').trim(),
         diagram: all('.diagram-node text').map((node) => node.textContent),
         about: document.querySelector('.about-copy')?.textContent ?? '',
-        hasStackSection: Boolean(document.querySelector('#stack')),
-        chips: all('.stack-chips li').length,
-        chipIcons: all('.stack-chip-icon').filter((icon) => icon.getBoundingClientRect().width >= 14).length,
+        // Formação, certificações e stack ficam só no currículo.
+        recruiterBlocks: all('.stack-chips, .career-extra, .career-stack, .projects-contributions').length,
         careerSize: parseFloat(style('.career-title', 'fontSize')),
         projectsSize: parseFloat(style('.projects-intro h2', 'fontSize')),
         servicesBg: style('.services', 'backgroundImage'),
         ctaBg: style('.contact-link', 'backgroundColor'),
-        bodyText: ['.project-item > p', '.expertise-item p', '.process-list p', '.career-description', '.service-deliverables li', '.project-highlights li']
+        bodyText: ['.project-story dd', '.expertise-item p:not(.service-outcome)', '.process-list p', '.career-description', '.service-deliverables li']
           .map((selector) => ({ selector, size: parseFloat(style(selector, 'fontSize')), color: style(selector, 'color') })),
-        labelGap: titleSpan && titleLabel ? titleLabel.getBoundingClientRect().left - titleSpan.getBoundingClientRect().right : 999,
+        kickers: all('.section-title, .hero-kicker, .contact-eyebrow, .item-number').length,
+        sectionIds,
+        outcomes: all('.service-outcome').length,
+        stories: all('.project-story').filter((story) => story.querySelectorAll('dd').length === 3).length,
+        heroCta: document.querySelector('.hero .text-link')?.getAttribute('href'),
+        navCta: document.querySelector('.site-nav .nav-cta')?.getAttribute('href'),
+        langName: document.querySelector('.lang-switch')?.textContent?.replace(/\s+/g, ' ').trim(),
+        whatsapp: all('a[href^="https://wa.me/"]').map((a) => a.getAttribute('href')),
+        response: document.querySelector('.contact-response')?.textContent?.trim(),
         mailtos: all('a[href^="mailto:"]').map((a) => a.getAttribute('href')),
-        emailText: document.querySelector('.contact-email')?.textContent,
+        emailText: document.querySelector('[data-copy-target]')?.textContent,
         cvLinks: all('a[download]').map((a) => a.getAttribute('href')),
         processMarkers: all('.process-list li').filter((li) => getComputedStyle(li, '::before').content !== 'none').length
       };
@@ -138,16 +145,26 @@ try {
     check(`2-hero ${lang}`, heroOk && diagramOk, `${data.h1} | ${data.diagram.join(', ')}`);
     check(`5-sobre-sem-empresas ${lang}`, !/CSN|Biti9|Nubank|Sigma/.test(data.about));
     check(`8-hierarquia ${lang}`, data.careerSize < data.projectsSize * 0.75 && data.servicesBg.includes('gradient'), `trajetória ${data.careerSize}px × projetos ${data.projectsSize}px`);
-    check(`9-stack-compacta ${lang}`, !data.hasStackSection && data.chips === 12 && data.chipIcons === 12, `${data.chips} chips, ${data.chipIcons} ícones visíveis`);
+    check(`9-home-sem-blocos-de-curriculo ${lang}`, data.recruiterBlocks === 0, `${data.recruiterBlocks} bloco(s)`);
     check(`10-cta-preenchido ${lang}`, data.ctaBg === accent, data.ctaBg);
     const smallText = data.bodyText.filter((item) => item.size < 15 || item.color !== textSoft);
     check(`11-legibilidade ${lang}`, smallText.length === 0, smallText.map((item) => `${item.selector} ${item.size}px ${item.color}`).join('; '));
-    check(`12-rotulo-junto ${lang}`, data.labelGap >= 0 && data.labelGap <= 48, `${Math.round(data.labelGap)}px entre número e rótulo`);
+    check(`12-sem-rotulos-numerados ${lang}`, data.kickers === 0, `${data.kickers} rótulo(s)`);
     check(`detalhe-como-trabalho ${lang}`, data.processMarkers === 4);
 
-    const subjects = lang === 'pt' ? ['Projeto%20FelexTech', 'Oportunidade%20de%20trabalho'] : ['FelexTech%20project', 'Job%20opportunity'];
+    // Conversão: contato logo depois dos casos, com chamada no hero e no menu.
+    const ids = lang === 'pt' ? ['servicos', 'projetos', 'contato', 'sobre', 'trajetoria'] : ['services', 'projects', 'contact', 'about', 'career'];
+    check(`C1-ordem-e-ancoras ${lang}`, data.sectionIds.join() === ids.join(), data.sectionIds.join(', '));
+    check(`C2-cta-contato ${lang}`, data.heroCta === `#${ids[2]}` && data.navCta === `#${ids[2]}`, `${data.heroCta} | ${data.navCta}`);
+    check(`C3-whatsapp ${lang}`, data.whatsapp.length === 1 && data.whatsapp[0].startsWith(`${whatsapp}?text=`), data.whatsapp.join(' | '));
+    const responseText = lang === 'pt' ? 'Respondo em até 1 dia útil.' : 'I reply within 1 business day.';
+    check(`C4-prazo-de-resposta ${lang}`, data.response === responseText, data.response ?? '');
+    check(`C5-resultados ${lang}`, data.outcomes === 4 && data.stories === 4, `${data.outcomes} resultados, ${data.stories} casos completos`);
+    check(`C6-idioma-nome-acessivel ${lang}`, data.langName?.startsWith(lang === 'pt' ? 'EN' : 'PT'), data.langName ?? '');
+
+    const subject = lang === 'pt' ? 'Projeto%20FelexTech' : 'FelexTech%20project';
     check(`W2-email-montado ${lang}`,
-      data.emailText === email && subjects.every((subject) => data.mailtos.includes(`mailto:${email}?subject=${subject}`)),
+      data.emailText === email && data.mailtos.length === 1 && data.mailtos[0] === `mailto:${email}?subject=${subject}`,
       data.mailtos.join(' | '));
     const cvExpected = lang === 'pt' ? '/curriculo-guilherme-felex.pdf' : '/en/resume-guilherme-felex.pdf';
     check(`V4-link-curriculo ${lang}`, data.cvLinks.length === 2 && data.cvLinks.every((href) => href === cvExpected) && (await fetch(new URL(cvExpected, baseUrl))).ok);
@@ -187,7 +204,7 @@ try {
     const mobileData = await mobilePage.evaluate(() => ({
       title: document.querySelector('#services-title')?.getBoundingClientRect().left,
       card: document.querySelector('.expertise-item')?.getBoundingClientRect().left,
-      fallback: document.querySelector('.contact-email')?.textContent
+      fallback: document.querySelector('[data-copy-target]')?.textContent
     }));
     check(`V8-alinhamento-celular ${lang}`, Math.abs(mobileData.title - mobileData.card) <= 1, `título ${mobileData.title}px, card ${mobileData.card}px`);
     check(`W2-sem-js ${lang}`, /\[(arroba|at)\]/.test(mobileData.fallback ?? ''), mobileData.fallback ?? '');

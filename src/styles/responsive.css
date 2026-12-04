@@ -2,27 +2,28 @@
 @media (max-width: 900px) {
   :root { --page: calc(100vw - 32px); }
   .page-shell { margin-block: 0; border-inline: 0; border-radius: 0; }
+  /* --page já desconta as margens laterais: o cabeçalho alinha com o conteúdo, sem recuo extra. */
+  .site-header { padding-inline: 0; }
   /* O diagrama desce para baixo do texto e a grade técnica acompanha. */
-  .hero { grid-template-columns: 1fr; grid-template-rows: auto; min-height: 0; padding: 34px 0 48px; }
+  .hero { grid-template-columns: 1fr; min-height: 0; padding: 34px 0 48px; }
   .hero::before { -webkit-mask-image: radial-gradient(ellipse 80% 45% at 50% 78%, #000, transparent 75%); mask-image: radial-gradient(ellipse 80% 45% at 50% 78%, #000, transparent 75%); }
   .hero::after { background: radial-gradient(circle at 50% 78%, rgba(110, 203, 255, .12), transparent 45%); }
   .hero-title { max-width: 640px; font-size: clamp(2.6rem, 8vw, 4.6rem); }
   .hero-visual { justify-self: center; max-width: 540px; margin-top: 8px; }
-  .section, .contact { padding-inline: 0; }
-  .section-title { grid-template-columns: 18% 1fr; }
-  .about-grid, .projects-intro, .contact-bottom { grid-template-columns: 1fr; }
+  .section { padding-inline: 0; }
+  .about-grid, .contact { grid-template-columns: 1fr; }
   .about-grid { gap: 30px; }
+  /* Sem recuo lateral, o fundo do contato ocupa a largura da tela em vez de encostar no texto. */
+  .services.section { background: none; border-image: linear-gradient(180deg, rgba(14, 28, 35, .85), rgba(7, 16, 21, 0) 85%) fill 0 / / 0 50vw; }
+  .contact { gap: 36px; background: none; border-image: linear-gradient(110deg, #0c1a20, #091318) fill 0 / / 0 50vw; }
+  .contact-actions { max-width: 560px; }
   .expertise-list { grid-template-columns: repeat(2, 1fr); }
   .project-list { grid-template-columns: repeat(2, 1fr); }
   .career-item { grid-template-columns: 130px minmax(0, 1fr); gap: 10px 24px; }
   .career-description { grid-column: 2; }
-  .career-extra { grid-template-columns: 1fr; gap: 28px; }
   .process-list { grid-template-columns: repeat(2, 1fr); }
   .not-found-header, .not-found { padding-inline: 0; }
-  .contact-title { margin: 42px 0; }
-  .contact-bottom { gap: 32px; }
-  .contact-actions { max-width: 420px; }
-  .site-footer { grid-template-columns: 1fr auto; gap: 20px; min-height: 128px; padding-inline: 0; }
+  .site-footer { grid-template-columns: 1fr auto; gap: 8px 20px; min-height: 128px; padding-block: 20px; padding-inline: 0; }
   .footer-brand { grid-column: 1 / -1; }
   .footer-links { justify-content: flex-start; }
 }
@@ -38,26 +39,24 @@
 @media (max-width: 720px) {
   :root { --header-h: 76px; }
   body.nav-open { overflow: hidden; }
-  .site-header { padding-inline: 0; }
   .menu-button { display: inline-flex; order: 2; align-items: center; gap: 12px; min-height: 44px; padding: 10px 0; }
-  .lang-switch { order: 1; min-height: 36px; margin-right: 18px; margin-left: auto; }
+  .lang-switch { order: 1; min-height: 44px; margin-right: 18px; margin-left: auto; }
   .menu-icon, .menu-icon::after { display: block; width: 18px; height: 1px; background: currentColor; content: ''; transition: transform .2s ease; }
   .menu-icon::after { transform: translateY(5px); }
   .menu-open .menu-icon { transform: rotate(45deg); }
   .menu-open .menu-icon::after { transform: rotate(-90deg); }
-  .site-nav { position: fixed; top: var(--header-h); left: 0; flex-direction: column; width: 100%; height: calc(100svh - var(--header-h)); padding: 48px 16px; gap: 0; background: var(--bg); visibility: hidden; opacity: 0; transform: translateY(-10px); transition: opacity .2s ease, transform .2s ease, visibility .2s; }
+  .site-nav { position: fixed; top: var(--header-h); left: 0; flex-direction: column; align-items: stretch; width: 100%; height: calc(100svh - var(--header-h)); padding: 48px 16px; gap: 0; background: var(--bg); visibility: hidden; opacity: 0; transform: translateY(-10px); transition: opacity .2s ease, transform .2s ease, visibility .2s; }
   .menu-open .site-nav { visibility: visible; opacity: 1; transform: none; }
-  .site-nav a { padding: 22px 0; border-bottom: 1px solid var(--line); font: 500 clamp(1.6rem, 8vw, 2.6rem) var(--sans); letter-spacing: -.035em; }
+  .site-nav a { padding: 22px 0; border-bottom: 1px solid var(--line); font-size: clamp(1.6rem, 8vw, 2.6rem); letter-spacing: -.03em; }
+  .site-nav .nav-cta { color: var(--accent); }
 }
 
 /* Celulares: prioriza leitura; o diagrama ganha textos maiores para continuar legível reduzido. */
 @media (max-width: 560px) {
-  .brand-name, .hero-location { display: none; }
   .hero { padding-bottom: 40px; }
   .hero-copy { gap: 28px; padding-block: 20px 8px; }
-  .hero-actions { display: grid; grid-template-columns: 1fr; }
-  .text-link { width: 100%; }
-  .hero-contact { text-align: center; }
+  .hero-actions { display: grid; grid-template-columns: 1fr; width: 100%; }
+  .text-link { justify-content: space-between; }
   .hero-visual { margin-top: 12px; }
   .diagram-caption { font-size: 16px; letter-spacing: .08em; }
   .diagram-footnote { display: none; }
@@ -65,7 +64,6 @@
   .diagram-core-title { font-size: 34px; }
   .diagram-core-sub { font-size: 12px; }
   .section { padding-block: 64px; }
-  .section-title { grid-template-columns: 48px 1fr; margin-bottom: 34px; }
   .expertise-list { grid-template-columns: 1fr; }
   .expertise-item { min-height: 0; padding: 24px 22px; }
   .not-found-grid { grid-template-columns: 1fr; gap: 36px; }
@@ -73,22 +71,24 @@
   .career-title { font-size: clamp(1.7rem, 8vw, 2.3rem); }
   .project-list { grid-template-columns: 1fr; }
   .project-item { padding: 24px; }
-  .project-item h3 { margin: 20px 0 10px; }
-  .project-item > p { font-size: 15px; }
+  .project-item h3 { margin: 12px 0 18px; }
+  .project-story div { grid-template-columns: 1fr; gap: 4px; }
   .career-item { grid-template-columns: 1fr; gap: 6px; padding: 24px 0; }
   .career-description { grid-column: auto; margin-top: 4px; }
-  .process-list { grid-template-columns: 1fr; }
-  .process-list { border-top: 0; }
+  .process-list { grid-template-columns: 1fr; border-top: 0; }
   .process-list li { padding: 18px 0 18px 20px; border-left: 1px solid rgba(110, 203, 255, .35); }
   .process-list li::before { top: 24px; left: -4px; }
-  .contact-paths { grid-template-columns: 1fr; }
-  .contact { min-height: 420px; padding-block: 58px; }
-  .contact-title { font-size: clamp(2.5rem, 13vw, 4rem); }
-  .contact-bottom p { font-size: 16px; }
-  .site-footer { grid-template-columns: 1fr; gap: 16px; min-height: 150px; padding-block: 24px; }
+  .contact-title { font-size: clamp(2.3rem, 11vw, 3.6rem); }
+  .contact-secondary-row { grid-template-columns: 1fr; }
+  .site-footer { grid-template-columns: 1fr; gap: 4px; min-height: 150px; padding-block: 24px; }
   .footer-links { grid-row: 2; grid-column: auto; justify-content: flex-start; }
   .site-footer > a { grid-row: 3; justify-self: start; }
   .footer-brand { flex-wrap: wrap; gap: 8px 14px; }
+}
+
+/* Telas muito estreitas: o nome da marca sai para caber idioma e menu ao lado do emblema. */
+@media (max-width: 359px) {
+  .brand-name { display: none; }
 }
 
 /* Respeita a preferência do sistema por menos movimento. */

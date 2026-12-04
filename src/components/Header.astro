@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import emblem from '../assets/brand/emblema-f.png';
 import { site } from '../data/site';
 import { content } from '../i18n/content';
-import { homeUrl, languages, otherLang, type Lang } from '../i18n/ui';
+import { anchors, homeUrl, languages, otherLang, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -11,6 +11,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const { header } = content[lang];
+const ids = anchors[lang];
 const alternate = otherLang(lang);
 ---
 
@@ -27,23 +28,24 @@ const alternate = otherLang(lang);
   </button>
 
   <nav id="site-navigation" class="site-nav" aria-label={header.navLabel}>
-    <a href="#sobre">{header.nav.about}</a>
-    <a href="#servicos">{header.nav.services}</a>
-    <a href="#projetos">{header.nav.projects}</a>
-    <a href="#trajetoria">{header.nav.career}</a>
-    <a href="#contato">{header.nav.contact}</a>
+    <a href={`#${ids.services}`}>{header.nav.services}</a>
+    <a href={`#${ids.projects}`}>{header.nav.projects}</a>
+    <a href={`#${ids.about}`}>{header.nav.about}</a>
+    <a href={`#${ids.career}`}>{header.nav.career}</a>
+    <!-- Contato é a ação principal da página: aparece como botão no desktop. -->
+    <a class="nav-cta" href={`#${ids.contact}`} data-goatcounter-click="menu-contato">{header.nav.contact}</a>
   </nav>
 
-  <!-- Fora do menu móvel para ficar sempre a um toque de distância. -->
+  <!-- Fora do menu móvel para ficar sempre a um toque de distância.
+       O nome acessível começa pelo texto visível (EN/PT), como pede o critério "rótulo no nome". -->
   <a
     class="lang-switch"
     href={homeUrl(alternate)}
     hreflang={languages[alternate].htmlLang}
     lang={languages[alternate].htmlLang}
-    aria-label={header.switchLabel}
     data-goatcounter-click={`idioma-${alternate}`}
   >
-    {languages[alternate].short}
+    {languages[alternate].short}<span class="sr-only"> — {header.switchLabel}</span>
   </a>
 </header>
 

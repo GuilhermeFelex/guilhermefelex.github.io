@@ -69,13 +69,33 @@ const flows = [...inputs, ...outputs];
 </figure>
 
 <script>
-  // SMIL não é afetado pelas regras CSS de movimento reduzido; pausamos explicitamente.
+  /**
+   * O fluxo anima por menos de 5 segundos e para (WCAG 2.2.2: movimento automático precisa parar
+   * sozinho ou ter controle de pausa). Passar o mouse sobre o diagrama o anima de novo.
+   * SMIL não é afetado pelas regras CSS de movimento reduzido; pausamos explicitamente.
+   */
+  const RUN_MS = 4500;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const diagram = document.querySelector<SVGSVGElement>('.hero-diagram svg');
-  const syncMotion = () => {
-    if (reducedMotion.matches) diagram?.pauseAnimations();
-    else diagram?.unpauseAnimations();
+  const figure = document.querySelector<HTMLElement>('.hero-diagram');
+  const diagram = figure?.querySelector<SVGSVGElement>('svg');
+  let settleTimer: number | undefined;
+
+  const settle = () => {
+    diagram?.pauseAnimations();
+    figure?.classList.add('is-settled');
   };
-  syncMotion();
-  reducedMotion.addEventListener('change', syncMotion);
+
+  const run = () => {
+    if (reducedMotion.matches) return settle();
+    window.clearTimeout(settleTimer);
+    figure?.classList.remove('is-settled');
+    diagram?.unpauseAnimations();
+    settleTimer = window.setTimeout(settle, RUN_MS);
+  };
+
+  run();
+  reducedMotion.addEventListener('change', run);
+  figure?.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'mouse') run();
+  });
 </script>

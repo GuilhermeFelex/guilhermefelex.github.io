@@ -6,7 +6,7 @@
 import '@fontsource-variable/manrope';
 import { site, stack } from '../data/site';
 import { content } from '../i18n/content';
-import { homeUrl, languages, type Lang } from '../i18n/ui';
+import { cvUrl, homeUrl, languages, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -28,6 +28,11 @@ const strip = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/
     <title>{t.cv.title}</title>
   </head>
   <body>
+    <!-- Barra só para a tela: no PDF (impressão) ela some. -->
+    <nav class="cv-toolbar" aria-label={t.cv.title}>
+      <a href={homeUrl(lang)}><span aria-hidden="true">←</span> {t.cv.back}</a>
+      <a class="cv-download" href={cvUrl(lang)} download>{t.cv.download} <span aria-hidden="true">↓</span></a>
+    </nav>
     <main class="cv">
       <header class="cv-header">
         <h1>{site.fullName}</h1>
@@ -35,6 +40,7 @@ const strip = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/
         <ul class="cv-contact">
           <li>{t.cv.location}</li>
           <li><a href="#" data-mail-user={site.email.user} data-mail-domain={site.email.domain} data-mail-text>{t.contact.emailFallback}</a></li>
+          <li><a href={`https://wa.me/${site.whatsapp.number}`}>{site.whatsapp.display}</a></li>
           <li><a href={site.social.linkedin}>{strip(site.social.linkedin)}</a></li>
           <li><a href={site.social.github}>{strip(site.social.github)}</a></li>
           <li><a href={siteUrl.href}>{strip(siteUrl.href)}</a></li>
@@ -74,6 +80,7 @@ const strip = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/
             </ul>
           </article>
         ))}
+        <p class="cv-contributions"><strong>{t.projects.contributionsLabel}:</strong> {t.projects.contributions.join('; ')}.</p>
       </section>
 
       <section>
@@ -140,4 +147,28 @@ const strip = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/
   .cv-skills dt { font-weight: 600; }
   .cv-skills dd { margin: 0; color: #3b4a56; }
   .cv-columns { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 16px; break-inside: avoid; }
+  .cv-contributions { margin-top: 4px; color: #3b4a56; }
+  .cv-contributions strong { color: #15202b; font-weight: 600; }
+  .cv-toolbar { display: none; }
+
+  /* Na tela: letra maior (linha de ~75 caracteres), barra para voltar ao site e baixar o PDF. */
+  @media screen {
+    body { font-size: 16px; }
+    .cv { max-width: 76ch; padding: 32px 20px 64px; }
+    .cv-header h1 { font-size: 2.2rem; }
+    .cv-contact, .cv-period { font-size: 14px; }
+    h2 { font-size: 14px; }
+    .cv-item h3 { font-size: 17px; }
+    .cv-skills { grid-template-columns: 11rem 1fr; }
+    .cv-toolbar { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px max(20px, calc((100vw - 76ch) / 2)); border-bottom: 1px solid #d9e2e8; background: rgba(255, 255, 255, .94); font-size: 15px; }
+    .cv-toolbar a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #0b6a9f; font-weight: 600; }
+    .cv-toolbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .cv-toolbar .cv-download { padding: 0 16px; border: 1px solid #0b7cbf; }
+    a:focus-visible { outline: 2px solid #0b7cbf; outline-offset: 3px; }
+  }
+  @media screen and (max-width: 640px) {
+    .cv-item-head { flex-direction: column; gap: 0; }
+    .cv-skills, .cv-columns { grid-template-columns: 1fr; }
+    .cv-skills dd { margin-bottom: 6px; }
+  }
 </style>
