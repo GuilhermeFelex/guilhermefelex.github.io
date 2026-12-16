@@ -1,0 +1,45 @@
+# FelexTech
+
+> FelexTech é a marca de serviços de Guilherme Felex, analista de dados e automação sênior em São Paulo. Entrega automação, integrações, sistemas internos e IA aplicada para empresas que querem tirar o trabalho manual da operação. Atendimento remoto em todo o Brasil; primeira conversa gratuita; resposta em até 1 dia útil.
+
+Site: https://felextech.com.br/ (português) e https://felextech.com.br/en/ (inglês)
+
+## Serviços
+
+- Automação: robôs em Python ou UiPath, com logs e evidências; lançamentos no SAP e em portais a partir de planilhas.
+- Integrações: fluxos n8n versionados e monitorados; APIs e webhooks seguros para parceiros.
+- Sistemas internos: aplicações web sob medida, com login com MFA, perfis de acesso, auditoria e deploy em nuvem com CI/CD.
+- IA aplicada: assistentes com RAG sobre a base de conhecimento do cliente e consultas aos dados com acesso controlado.
+
+Modelos de contratação: projeto fechado (escopo, prazo e preço na proposta; uma primeira automação ou integração de escopo pequeno costuma levar de 2 a 4 semanas), banco de horas e suporte mensal.
+
+## Casos
+
+- Gestão laboratorial rastreável (mineração, 2026): sistema web com MFA, perfis de acesso e auditoria no banco, com migrations versionadas, Docker e CI.
+- Padrão de robôs e automação fiscal (mineração, 2025–2026): robôs em Python com fila de itens, retry, logs e testes, aplicados a lançamentos fiscais no SAP Business One.
+- Hub de integrações e API para parceiros (mineração, 2026): n8n com backup versionado de fluxos e API B2B com OAuth 2.0 e webhooks assinados.
+- Assistente contábil e tributário (FelexTech, 2026): RAG supervisionado com busca híbrida (pgvector), exposto por API em FastAPI.
+
+## Trajetória
+
+- Sigma Lithium (2025 – hoje): Analista de Dados e Automação Sênior.
+- Nubank (2024 – 2025): RPA Software Engineer.
+- Biti9 (2023 – 2024): Desenvolvedor RPA.
+- CSN (2022 – 2023): Analista de TI, estagiário.
+
+Formação: Análise e Desenvolvimento de Sistemas (Cruzeiro do Sul Virtual, 2023); Técnico em Mecatrônica (Senai São Paulo, 2020).
+Certificações: UiPath RPA Developer; UiPath RPA Business Analyst; Power Platform Digital Belt; Scrum (Certiprof).
+
+## Contato
+
+- WhatsApp: (11) 97703-9355, https://wa.me/5511977039355
+- Email: contato@felextech.com.br
+- LinkedIn: https://www.linkedin.com/in/guilhermefelex/
+- GitHub: https://github.com/GuilhermeFelex
+
+## Documentos
+
+- Currículo em PDF (português): https://felextech.com.br/curriculo-guilherme-felex.pdf
+- Résumé em PDF (inglês): https://felextech.com.br/en/resume-guilherme-felex.pdf
+- Currículo em HTML (português): https://felextech.com.br/cv/
+- Résumé em HTML (inglês): https://felextech.com.br/en/cv/
